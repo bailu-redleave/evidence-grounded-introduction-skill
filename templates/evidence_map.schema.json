@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceMap",
+  "description": "Reusable claim-to-source, route-comparison, gap-derivation, and contribution-alignment ledger for academic Introductions and Related Work.",
+  "type": "object",
+  "required": ["sources", "claims", "comparison", "gaps", "contributions"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "role", "access", "metadata_status"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "cite_key": {"type": "string"},
+          "role": {"type": "string", "enum": ["target_paper", "prior_work", "bibliography", "manual", "data", "draft"]},
+          "access": {"type": "string", "enum": ["full_text", "relevant_excerpt", "abstract_only", "metadata_only", "second_hand", "unreadable"]},
+          "metadata_status": {"type": "string", "enum": ["verified", "provided", "conflicting", "unresolved"]},
+          "title": {"type": "string"},
+          "authors": {"type": "string"},
+          "year": {"type": "string"},
+          "venue": {"type": "string"},
+          "doi": {"type": "string"},
+          "path_or_url": {"type": "string"}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "claim_text", "source_ids", "locators", "support"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "manuscript_locator": {"type": "string"},
+          "claim_text": {"type": "string"},
+          "claim_type": {"type": "string"},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "locators": {"type": "array", "items": {"type": "string"}},
+          "excerpt": {"type": "string"},
+          "support": {"type": "string", "enum": ["direct", "limited", "inference", "unsupported"]},
+          "scope": {"type": "string"},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "comparison": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["route", "source_ids", "finding", "limitation", "limitation_basis"],
+        "properties": {
+          "route": {"type": "string"},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "task_and_scope": {"type": "string"},
+          "inputs_and_assumptions": {"type": "string"},
+          "method": {"type": "string"},
+          "evaluation": {"type": "string"},
+          "finding": {"type": "string"},
+          "limitation": {"type": "string"},
+          "limitation_basis": {"type": "string", "enum": ["author_stated", "reported_scope", "cross_study_synthesis", "unknown"]}
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_id", "statement", "derived_from", "inference_scope", "target_response", "target_evidence", "status"],
+        "properties": {
+          "gap_id": {"type": "string"},
+          "statement": {"type": "string"},
+          "derived_from": {"type": "array", "items": {"type": "string"}},
+          "inference_scope": {"type": "string"},
+          "target_response": {"type": "string"},
+          "target_evidence": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string"}
+        }
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["contribution_id", "text", "target_evidence", "scope", "claim_strength", "status"],
+        "properties": {
+          "contribution_id": {"type": "string"},
+          "text": {"type": "string"},
+          "target_evidence": {"type": "array", "items": {"type": "string"}},
+          "scope": {"type": "string"},
+          "claim_strength": {"type": "string"},
+          "status": {"type": "string"}
+        }
+      }
+    }
+  }
+}
