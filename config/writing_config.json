@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "description": "Reusable configuration for evidence-grounded-introduction (v2.0.0): ingestion thresholds, citation verification, vague-opening detection, and overclaim verb-strength calibration.",
+  "ingestion": {
+    "scanned_page_min_meaningful_chars": 40,
+    "ocr_default_max_pages": 12,
+    "ocr_dpi": 200,
+    "ocr_languages": ["eng+chi_sim", "eng"],
+    "virtual_page_max_chars": 6000,
+    "garbled_bad_char_count_threshold": 4,
+    "garbled_bad_char_ratio_threshold": 0.015,
+    "running_header_footer_min_pages": 2,
+    "running_header_footer_min_ratio": 0.4,
+    "max_table_rows_markdown": 60,
+    "extract_tables": true
+  },
+  "audit": {
+    "fuzzy_quote_threshold": 0.85,
+    "suspect_quote_threshold": 0.70,
+    "page_scan_budget_seconds": 15.0,
+    "require_quote_numeric_fidelity": true,
+    "check_inline_citations": true,
+    "check_access_support_discipline": true,
+    "check_gap_derivation_chain": true,
+    "check_contribution_alignment": true,
+    "vague_opening_patterns": [
+      "\\bin recent years\\b",
+      "\\bhas (?:attracted|received|gained) (?:wide|broad|increasing|extensive|growing|considerable) attention\\b",
+      "\\bwith the rapid development of\\b",
+      "\\bplays? (?:a|an) (?:crucial|vital|important|indispensable) role in\\b",
+      "近年来.{0,24}(?:广泛关注|研究热点|快速发展|蓬勃发展)",
+      "随着.{0,20}(?:快速发展|飞速发展|不断进步)",
+      "受到(?:了)?(?:国内外)?(?:学者)?广泛关注"
+    ],
+    "overclaim_gap_patterns": [
+      "\\bno (?:prior |previous )?(?:study|work|method|approach) has\\b",
+      "\\bnever been (?:studied|explored|addressed|investigated)\\b",
+      "\\bfor the first time in (?:the )?(?:literature|history)\\b",
+      "尚无(?:任何)?研究",
+      "从未被(?:研究|探讨|解决)",
+      "首次在(?:全球|领域内|学术界)"
+    ],
+    "overclaim_contribution_patterns": [
+      "\\boutperforms? all (?:existing |prior )?(?:baselines|methods|models)\\b",
+      "\\buniversally (?:superior|effective|applicable)\\b",
+      "\\bproves? (?:that )?(?:our|the) method (?:is|achieves)\\b",
+      "\\bcompletely (?:solves?|eliminates?)\\b",
+      "全面超越所有",
+      "彻底解决了",
+      "完全消除了"
+    ],
+    "placeholder_patterns": [
+      "\\b(?:TODO|TBD|FIXME|PLACEHOLDER|CITATION\\s+NEEDED|INSERT\\s+CITATION)\\b",
+      "待补(?:引|引用|文献|充)?",
+      "待核(?:实|引文|对)?",
+      "\\[\\?\\]",
+      "××+"
+    ]
+  },
+  "citation_styles": {
+    "supported": ["latex", "ieee_numeric", "apa_author_year", "local_source_id", "gbt7714"],
+    "notes": "Auto-detected from manuscript prose and bibliography files (.bib/.ris/.json); flags mixed styles or unresolved inline keys."
+  }
+}
